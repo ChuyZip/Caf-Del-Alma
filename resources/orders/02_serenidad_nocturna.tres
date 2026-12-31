@@ -6,13 +6,13 @@
 script = ExtResource("1_order")
 order_id = "serenidad_nocturna"
 menu_name = "Serenidad Nocturna"
-visitor_name = "Samurái Errante de Papel"
-visitor_id = "origami_ronin"
+visitor_name = "Mensajero Kitsune Empapado"
+visitor_id = "kitsune_courier"
 night_number = 1
 bread = 2
 drink = 1
-petal_reward = 15
-recipe_hint = "Mochi Suave + Café Espiritual — Para una mente acelerada que busca silencio y calma bajo la lluvia."
-greeting_clue = "Mis pliegues crujen tras décadas sin descanso. Solo busco algo suave como una nube y una infusión serena para aquietar la mente mientras escucho llover."
-perfect_reaction = "Ah... el silencio de la lluvia y este café espiritual calman hasta el último doblez de mi armadura. Paz verdadera."
-okay_reaction = "Un gesto noble, anfitrión. Aunque buscaba algo más ligero para mi mente inquieta, agradezco tu hospitalidad."
+coin_reward = 15
+recipe_hint = "Mochi Suave + Café Espiritual"
+greeting_clue = "¡Uf, qué aguacero! Llevo horas saltando tejados con este sobre lacrado y... qué desastre, [color=#f4a261]mi cabeza va tan rápido[/color] que olvidé a quién debo entregarlo. Necesito aquietar este ruido interior antes de volver a correr."
+perfect_reaction = "Mmm... qué silencio tan agradable se hizo de pronto. ¡Ya lo tengo! La carta es para el viejo relojero del puente norte. ¡Te debo una, panadero!"
+okay_reaction = "Sigo dando vueltas en mi cabeza, aunque debo admitir que el descanso en tu barra me ayudó a recuperar el aliento."

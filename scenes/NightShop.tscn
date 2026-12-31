@@ -51,26 +51,26 @@ layout_mode = 2
 text = "Fin de la Noche — Mejoras del Café"
 horizontal_alignment = 1
 
-[node name="ShopPetalsLabel" type="Label" parent="ShopPanel/Margin/VBox"]
+[node name="ShopCopperLabel" type="Label" parent="ShopPanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Pétalos disponibles: 10"
+text = "Monedas de Cobre: 10"
 horizontal_alignment = 1
 
 [node name="BuyCatButton" type="Button" parent="ShopPanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Gato Calicó Dormido (25 Pétalos)"
+text = "Gato Calicó Dormido (25 de cobre)"
 
 [node name="BuyLanternButton" type="Button" parent="ShopPanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Farol de Cempasúchil (30 Pétalos)"
+text = "Farol de Cempasúchil (30 de cobre)"
 
 [node name="BuyBonsaiButton" type="Button" parent="ShopPanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Bonsái de Cerezo + Pista Radio (40 Pétalos)"
+text = "Bonsái de Cerezo + Pista Lo-Fi (40 de cobre)"
 
 [node name="StartNextNightButton" type="Button" parent="ShopPanel/Margin/VBox"]
 unique_name_in_owner = true

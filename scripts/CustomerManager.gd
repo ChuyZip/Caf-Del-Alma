@@ -4,23 +4,23 @@ extends Node
 signal night_completed(night_number: int)
 signal all_nights_finished
 signal customer_arrived(order: OrderData)
-signal order_evaluated(is_perfect: bool, petals_earned: int)
+signal order_evaluated(is_perfect: bool, coins_earned: int)
 
 ## Reparto fijo: 3 visitantes por noche; el Guardián del Alba solo cierra la noche 5.
 const NIGHT_SCHEDULE: Array[Array] = [
 	["abrazo_noviembre", "serenidad_nocturna", "dulce_refugio"],
-	["chispa_camino", "nube_tibia", "abrazo_noviembre"],
-	["serenidad_nocturna", "dulce_refugio", "nube_tibia"],
-	["chispa_camino", "abrazo_noviembre", "serenidad_nocturna"],
-	["nube_tibia", "dulce_refugio", "recuerdo_dorado"]
+	["nube_tibia", "chispa_camino", "recuerdo_dorado"],
+	["abrazo_noviembre", "dulce_refugio", "serenidad_nocturna"],
+	["nube_tibia", "recuerdo_dorado", "chispa_camino"],
+	["serenidad_nocturna", "nube_tibia", "guardian_alba"]
 ]
+const PORTRAIT_BREATH: float = 2.0
 
 @export var all_orders: Array[OrderData] = []
-@export var chars_per_second: float = 42.0
 
 @onready var portrait_rect: TextureRect = %VisitorPortrait
 @onready var visitor_name_label: Label = %VisitorNameLabel
-@onready var dialogue_label: RichTextLabel = %DialogueLabel
+@onready var dialogue_label: TypewriterLabel = %DialogueLabel
 @onready var next_button: Button = %NextCustomerButton
 @onready var bell_sfx: AudioStreamPlayer = %BellSfxPlayer
 
@@ -28,13 +28,13 @@ var night_queue: Array[OrderData] = []
 var current_index: int = 0
 var active_order: OrderData
 var awaiting_next: bool = false
-var _typewriter_tween: Tween
 
 func _ready() -> void:
 	if all_orders.is_empty():
 		_load_default_orders()
 	next_button.visible = false
 	next_button.pressed.connect(_on_next_pressed)
+	_start_breathing()
 
 func _load_default_orders() -> void:
 	var paths: Array[String] = [
@@ -43,7 +43,8 @@ func _load_default_orders() -> void:
 		"res://resources/orders/03_dulce_refugio.tres",
 		"res://resources/orders/04_chispa_camino.tres",
 		"res://resources/orders/05_recuerdo_dorado.tres",
-		"res://resources/orders/06_nube_tibia.tres"
+		"res://resources/orders/06_nube_tibia.tres",
+		"res://resources/orders/07_guardian_alba.tres"
 	]
 	for p in paths:
 		if ResourceLoader.exists(p):
@@ -51,7 +52,7 @@ func _load_default_orders() -> void:
 			if res is OrderData:
 				all_orders.append(res)
 
-func start_night(night_number: int) -> void:
+func start_night(night_number: int, from_index: int = 0) -> void:
 	night_queue.clear()
 	current_index = 0
 	awaiting_next = false
@@ -68,7 +69,17 @@ func start_night(night_number: int) -> void:
 		else:
 			push_error("Falta el pedido '%s' en resources/orders/" % order_id)
 
-	_present_customer(0)
+	if from_index >= night_queue.size():
+		# Partida guardada tras atender al último visitante de la noche.
+		current_index = night_queue.size() - 1
+		awaiting_next = true
+		_close_night()
+	else:
+		_present_customer(maxi(0, from_index))
+
+## Índice del próximo visitante pendiente, para guardar la partida sin repetir premios.
+func get_save_index() -> int:
+	return current_index + 1 if awaiting_next else current_index
 
 func _find_order(order_id: String) -> OrderData:
 	for order: OrderData in all_orders:
@@ -88,23 +99,22 @@ func _present_customer(index: int) -> void:
 	_set_expression("calm")
 	_animate_entrance()
 	_play_bell()
-	_type_text(active_order.greeting_clue)
+	dialogue_label.type_text(active_order.greeting_clue)
 	customer_arrived.emit(active_order)
 
 func evaluate_delivery(bread: OrderData.BreadType, drink: OrderData.DrinkType) -> void:
 	if active_order == null or awaiting_next:
 		return
 	awaiting_next = true
-	var is_perfect: bool = (bread == active_order.bread and drink == active_order.drink)
+	var is_perfect: bool = active_order.accepts_any or (bread == active_order.bread and drink == active_order.drink)
 	# Sonríe solo si el pedido es el ideal; si no, se mantiene sereno.
 	_set_expression("smile" if is_perfect else "calm")
 
-	var earned: int = active_order.petal_reward if is_perfect else int(ceil(active_order.petal_reward * 0.5))
-	GameManager.add_petals(earned)
+	var earned: int = active_order.coin_reward if is_perfect else ceili(active_order.coin_reward * 0.5)
+	GameManager.add_copper(earned)
 
 	var reaction: String = active_order.perfect_reaction if is_perfect else active_order.okay_reaction
-	_type_text(reaction + "
-[color=#ffb347]+%d Pétalos de Cempasúchil[/color]" % earned)
+	dialogue_label.type_text(reaction + "\n[color=#e09a63]+%d Monedas de Cobre[/color]" % earned)
 
 	next_button.text = "Siguiente Visitante" if current_index + 1 < night_queue.size() else "Cerrar Café"
 	next_button.visible = true
@@ -114,14 +124,17 @@ func _on_next_pressed() -> void:
 	if current_index + 1 < night_queue.size():
 		_present_customer(current_index + 1)
 	else:
-		next_button.visible = false
-		portrait_rect.modulate.a = 0.0
-		visitor_name_label.text = "Cierre de Medianoche"
-		_type_text("La lluvia amaina suavemente afuera. Es momento de preparar el café para la siguiente noche.")
-		if GameManager.current_night >= GameManager.MAX_NIGHTS:
-			all_nights_finished.emit()
-		else:
-			night_completed.emit(GameManager.current_night)
+		_close_night()
+
+func _close_night() -> void:
+	next_button.visible = false
+	portrait_rect.modulate.a = 0.0
+	visitor_name_label.text = "Cierre de Medianoche"
+	dialogue_label.type_text("La lluvia amaina suavemente afuera. Es momento de preparar el café para la siguiente noche.")
+	if GameManager.current_night >= GameManager.MAX_NIGHTS:
+		all_nights_finished.emit()
+	else:
+		night_completed.emit(GameManager.current_night)
 
 func _set_expression(mood: String) -> void:
 	var specific_path: String = "res://assets/characters/%s_%s.png" % [active_order.visitor_id, mood]
@@ -136,14 +149,12 @@ func _animate_entrance() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(portrait_rect, "modulate:a", 1.0, 0.35)
 
-func _type_text(full_text: String) -> void:
-	if _typewriter_tween and _typewriter_tween.is_valid():
-		_typewriter_tween.kill()
-	dialogue_label.text = full_text
-	dialogue_label.visible_ratio = 0.0
-	var duration: float = clampf(float(full_text.length()) / chars_per_second, 0.35, 3.2)
-	_typewriter_tween = create_tween()
-	_typewriter_tween.tween_property(dialogue_label, "visible_ratio", 1.0, duration)
+## Sube y baja el retrato detrás del mostrador; el recorte lo hace VisitorStage.
+func _start_breathing() -> void:
+	var base_y: float = portrait_rect.position.y
+	var tween: Tween = create_tween().set_loops()
+	tween.tween_property(portrait_rect, "position:y", base_y + PORTRAIT_BREATH, 1.8).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(portrait_rect, "position:y", base_y, 1.8).set_trans(Tween.TRANS_SINE)
 
 func _play_bell() -> void:
 	if bell_sfx and bell_sfx.stream:

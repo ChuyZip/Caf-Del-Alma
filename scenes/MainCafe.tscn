@@ -1,135 +1,220 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=20 format=3]
 
-[ext_resource type="Script" path="res://scripts/MainCafeController.gd" id="1_main"]
-[ext_resource type="Script" path="res://scripts/CustomerManager.gd" id="2_cust"]
-[ext_resource type="Script" path="res://scripts/CounterStation.gd" id="3_counter"]
-[ext_resource type="Script" path="res://scripts/SoundMixerUI.gd" id="4_mixer"]
-[ext_resource type="PackedScene" path="res://scenes/RecipeBook.tscn" id="5_book"]
-[ext_resource type="PackedScene" path="res://scenes/NightShop.tscn" id="6_shop"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/main_bakery_bg.png" id="7_bg"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/cat_calico.png" id="8_cat"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/lofi_radio.png" id="9_radio"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/marigold_lantern.png" id="10_lantern"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/sakura_bonsai.png" id="11_bonsai"]
+[ext_resource type="Script" path="res://scripts/MainCafeController.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/CustomerManager.gd" id="cust"]
+[ext_resource type="Script" path="res://scripts/CounterStation.gd" id="counter"]
+[ext_resource type="Script" path="res://scripts/TypewriterLabel.gd" id="type"]
+[ext_resource type="Script" path="res://scripts/LightFlicker.gd" id="flicker"]
+[ext_resource type="PackedScene" path="res://scenes/RecipeBook.tscn" id="book"]
+[ext_resource type="PackedScene" path="res://scenes/NightShop.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://scenes/OptionsMenu.tscn" id="options"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/main_bakery_bg.png" id="bg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/interior_overlay.png" id="interior"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/foreground_counter.png" id="fg"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/cat_calico.png" id="cat"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/marigold_lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/decor/sakura_bonsai.png" id="bonsai"]
 
-[sub_resource type="Gradient" id="Gradient_light"]
+[sub_resource type="Gradient" id="grad"]
 colors = PackedColorArray(1, 0.85, 0.55, 1, 1, 0.65, 0.2, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_light"]
-gradient = SubResource("Gradient_light")
+[sub_resource type="GradientTexture2D" id="light"]
+gradient = SubResource("grad")
 width = 128
 height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0.0)
+fill_to = Vector2(0.5, 0)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rain"]
+[sub_resource type="ParticleProcessMaterial" id="rain"]
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(130, 1, 1)
-direction = Vector3(-0.25, 1, 0)
-spread = 4.0
-initial_velocity_min = 180.0
-initial_velocity_max = 240.0
-gravity = Vector3(0, 98, 0)
+emission_box_extents = Vector3(95, 1, 1)
+direction = Vector3(-0.2, 1, 0)
+spread = 3.0
+initial_velocity_min = 170.0
+initial_velocity_max = 230.0
+gravity = Vector3(0, 90, 0)
 scale_min = 1.0
-scale_max = 2.0
-color = Color(0.68, 0.82, 0.96, 0.55)
+scale_max = 1.0
+color = Color(0.72, 0.84, 1, 0.6)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_steam"]
+[sub_resource type="ParticleProcessMaterial" id="steam"]
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(16, 4, 1)
+emission_box_extents = Vector3(3, 1, 1)
 direction = Vector3(0, -1, 0)
-spread = 18.0
-initial_velocity_min = 12.0
-initial_velocity_max = 24.0
-gravity = Vector3(0, -8, 0)
-scale_min = 1.5
-scale_max = 3.0
-color = Color(1, 0.95, 0.88, 0.45)
+spread = 16.0
+initial_velocity_min = 7.0
+initial_velocity_max = 14.0
+gravity = Vector3(0, -5, 0)
+scale_min = 1.0
+scale_max = 2.5
+color = Color(1, 0.96, 0.9, 0.4)
 
 [node name="MainCafe" type="Node2D"]
-script = ExtResource("1_main")
+script = ExtResource("main")
 
 [node name="CustomerManager" type="Node" parent="."]
 unique_name_in_owner = true
-script = ExtResource("2_cust")
+script = ExtResource("cust")
 
 [node name="WorldLayer" type="Node2D" parent="."]
 
 [node name="BakeryBackground" type="Sprite2D" parent="WorldLayer"]
-position = Vector2(320, 180)
-texture = ExtResource("7_bg")
+texture = ExtResource("bg")
+centered = false
 
-[node name="WindowRainParticles" type="GPUParticles2D" parent="WorldLayer"]
-position = Vector2(170, 50)
+[node name="RainClip" type="Control" parent="WorldLayer"]
+offset_left = 90.0
+offset_top = 77.0
+offset_right = 252.0
+offset_bottom = 219.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="WindowRainParticles" type="GPUParticles2D" parent="WorldLayer/RainClip"]
+position = Vector2(95, -10)
 amount = 90
-visibility_rect = Rect2(-200, -40, 400, 320)
-process_material = SubResource("ParticleProcessMaterial_rain")
 lifetime = 0.75
 preprocess = 1.0
+visibility_rect = Rect2(-160, -20, 320, 260)
+process_material = SubResource("rain")
 
-[node name="KettleSteamParticles" type="GPUParticles2D" parent="WorldLayer"]
-position = Vector2(281, 204)
-amount = 24
-process_material = SubResource("ParticleProcessMaterial_steam")
-lifetime = 1.8
+[node name="InteriorOverlay" type="Sprite2D" parent="WorldLayer"]
+texture = ExtResource("interior")
+centered = false
+
+[node name="VisitorStage" type="Control" parent="WorldLayer"]
+offset_left = 170.0
+offset_top = 40.0
+offset_right = 470.0
+offset_bottom = 228.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="VisitorPortrait" type="TextureRect" parent="WorldLayer/VisitorStage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 74.0
+offset_top = 40.0
+offset_right = 226.0
+offset_bottom = 192.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ForegroundCounter" type="Sprite2D" parent="WorldLayer"]
+texture = ExtResource("fg")
+centered = false
 
 [node name="DecorLayer" type="Node2D" parent="WorldLayer"]
 
 [node name="CatCalicoSprite" type="Sprite2D" parent="WorldLayer/DecorLayer"]
 unique_name_in_owner = true
+position = Vector2(62, 138)
+texture = ExtResource("cat")
 visible = false
-position = Vector2(70, 260)
-texture = ExtResource("8_cat")
-
-[node name="LofiRadioSprite" type="Sprite2D" parent="WorldLayer/DecorLayer"]
-unique_name_in_owner = true
-position = Vector2(540, 254)
-texture = ExtResource("9_radio")
 
 [node name="MarigoldLanternSprite" type="Sprite2D" parent="WorldLayer/DecorLayer"]
 unique_name_in_owner = true
+position = Vector2(74, 72)
+texture = ExtResource("lantern")
 visible = false
-position = Vector2(430, 74)
-texture = ExtResource("10_lantern")
 
 [node name="SakuraBonsaiSprite" type="Sprite2D" parent="WorldLayer/DecorLayer"]
 unique_name_in_owner = true
+position = Vector2(428, 232)
+texture = ExtResource("bonsai")
 visible = false
-position = Vector2(606, 248)
-texture = ExtResource("11_bonsai")
+
+[node name="TeapotSteam" type="GPUParticles2D" parent="WorldLayer"]
+position = Vector2(208, 219)
+amount = 14
+lifetime = 2.2
+preprocess = 2.0
+process_material = SubResource("steam")
+
+[node name="CupSteam" type="GPUParticles2D" parent="WorldLayer"]
+position = Vector2(216, 232)
+amount = 14
+lifetime = 2.2
+preprocess = 2.0
+process_material = SubResource("steam")
 
 [node name="LightingLayer" type="Node2D" parent="WorldLayer"]
+script = ExtResource("flicker")
 
 [node name="AmbientModulate" type="CanvasModulate" parent="WorldLayer/LightingLayer"]
-color = Color(0.92, 0.88, 0.86, 1)
+color = Color(0.9, 0.86, 0.86, 1)
 
-[node name="OvenWarmLight" type="PointLight2D" parent="WorldLayer/LightingLayer"]
-position = Vector2(492, 210)
-color = Color(1, 0.62, 0.24, 1)
-energy = 0.7
-texture = SubResource("GradientTexture2D_light")
-texture_scale = 2.4
+[node name="LanternLightA" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(176, 82)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.45
+texture = SubResource("light")
+texture_scale = 0.9
 
-[node name="CounterFairyLight" type="PointLight2D" parent="WorldLayer/LightingLayer"]
-position = Vector2(310, 120)
-color = Color(1, 0.78, 0.42, 1)
+[node name="LanternLightB" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(241, 50)
+color = Color(1, 0.66, 0.3, 1)
 energy = 0.4
-texture = SubResource("GradientTexture2D_light")
-texture_scale = 3.0
+texture = SubResource("light")
+texture_scale = 0.8
+
+[node name="LanternLightC" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(415, 94)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.4
+texture = SubResource("light")
+texture_scale = 0.8
+
+[node name="LanternLightD" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(567, 90)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.45
+texture = SubResource("light")
+texture_scale = 1.0
+
+[node name="GarlandLightLeft" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(110, 36)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.3
+texture = SubResource("light")
+texture_scale = 1.4
+
+[node name="GarlandLightRight" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(510, 44)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.3
+texture = SubResource("light")
+texture_scale = 1.4
+
+[node name="CandleLightLeft" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(53, 94)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.28
+texture = SubResource("light")
+texture_scale = 0.7
+
+[node name="CandleLightRight" type="PointLight2D" parent="WorldLayer/LightingLayer"]
+position = Vector2(572, 228)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.45
+texture = SubResource("light")
+texture_scale = 0.7
 
 [node name="ExtraLanternLight" type="PointLight2D" parent="WorldLayer/LightingLayer"]
 unique_name_in_owner = true
+position = Vector2(74, 80)
+color = Color(1, 0.66, 0.3, 1)
+energy = 0.4
+texture = SubResource("light")
+texture_scale = 1.6
 visible = false
-position = Vector2(430, 80)
-color = Color(1, 0.58, 0.18, 1)
-energy = 1.1
-texture = SubResource("GradientTexture2D_light")
-texture_scale = 2.0
 
 [node name="AudioNodes" type="Node" parent="."]
+process_mode = 3
 
 [node name="LofiPlayer" type="AudioStreamPlayer" parent="AudioNodes"]
 unique_name_in_owner = true
@@ -157,184 +242,56 @@ bus = &"SFX"
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
-[node name="TopBar" type="HBoxContainer" parent="UILayer"]
-offset_left = 10.0
-offset_top = 8.0
-offset_right = 630.0
-offset_bottom = 34.0
-theme_override_constants/separation = 12
+[node name="HudPanel" type="PanelContainer" parent="UILayer"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 180.0
+offset_bottom = 28.0
 
-[node name="NightHudLabel" type="Label" parent="UILayer/TopBar"]
+[node name="HudLabel" type="Label" parent="UILayer/HudPanel"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Noche 1 / 5"
-
-[node name="PetalsHudLabel" type="Label" parent="UILayer/TopBar"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Pétalos: 10"
-
-[node name="OpenBookButton" type="Button" parent="UILayer/TopBar"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Libreta de Recetas"
-
-[node name="VisitorStage" type="Control" parent="UILayer"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 150.0
-offset_top = 44.0
-offset_right = 490.0
-offset_bottom = 240.0
-mouse_filter = 2
-
-[node name="VisitorPortrait" type="TextureRect" parent="UILayer/VisitorStage"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -76.0
-offset_top = -168.0
-offset_right = 76.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 0
-expand_mode = 1
-stretch_mode = 5
+text = "Noche 1 / 5   |   Cobre: 10"
 
 [node name="DialoguePanel" type="PanelContainer" parent="UILayer"]
-offset_left = 14.0
-offset_top = 42.0
-offset_right = 236.0
-offset_bottom = 200.0
+unique_name_in_owner = true
+offset_left = 404.0
+offset_top = 32.0
+offset_right = 632.0
+offset_bottom = 198.0
 
 [node name="Margin" type="MarginContainer" parent="UILayer/DialoguePanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 6
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
 
 [node name="VBox" type="VBoxContainer" parent="UILayer/DialoguePanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="VisitorNameLabel" type="Label" parent="UILayer/DialoguePanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.28, 1)
 text = "Visitante"
 
 [node name="DialogueLabel" type="RichTextLabel" parent="UILayer/DialoguePanel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 1
 bbcode_enabled = true
-text = "..."
+script = ExtResource("type")
 
 [node name="NextCustomerButton" type="Button" parent="UILayer/DialoguePanel/Margin/VBox"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Siguiente Visitante"
-
-[node name="SoundMixerUI" type="PanelContainer" parent="UILayer"]
-offset_left = 472.0
-offset_top = 42.0
-offset_right = 630.0
-offset_bottom = 186.0
-script = ExtResource("4_mixer")
-
-[node name="Margin" type="MarginContainer" parent="UILayer/SoundMixerUI"]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 6
-
-[node name="VBox" type="VBoxContainer" parent="UILayer/SoundMixerUI/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 3
-
-[node name="Header" type="HBoxContainer" parent="UILayer/SoundMixerUI/Margin/VBox"]
-layout_mode = 2
-
-[node name="RadioTitle" type="Label" parent="UILayer/SoundMixerUI/Margin/VBox/Header"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Radio Lo-Fi"
-
-[node name="TrackSwitchButton" type="Button" parent="UILayer/SoundMixerUI/Margin/VBox/Header"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Pista 1"
-
-[node name="LofiRow" type="HBoxContainer" parent="UILayer/SoundMixerUI/Margin/VBox"]
-layout_mode = 2
-
-[node name="Lbl" type="Label" parent="UILayer/SoundMixerUI/Margin/VBox/LofiRow"]
-custom_minimum_size = Vector2(46, 0)
-layout_mode = 2
-text = "Lo-Fi"
-
-[node name="LofiSlider" type="HSlider" parent="UILayer/SoundMixerUI/Margin/VBox/LofiRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 1.0
-step = 0.05
-value = 0.7
-
-[node name="RainRow" type="HBoxContainer" parent="UILayer/SoundMixerUI/Margin/VBox"]
-layout_mode = 2
-
-[node name="Lbl" type="Label" parent="UILayer/SoundMixerUI/Margin/VBox/RainRow"]
-custom_minimum_size = Vector2(46, 0)
-layout_mode = 2
-text = "Lluvia"
-
-[node name="RainSlider" type="HSlider" parent="UILayer/SoundMixerUI/Margin/VBox/RainRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 1.0
-step = 0.05
-value = 0.65
-
-[node name="OvenRow" type="HBoxContainer" parent="UILayer/SoundMixerUI/Margin/VBox"]
-layout_mode = 2
-
-[node name="Lbl" type="Label" parent="UILayer/SoundMixerUI/Margin/VBox/OvenRow"]
-custom_minimum_size = Vector2(46, 0)
-layout_mode = 2
-text = "Horno"
-
-[node name="OvenSlider" type="HSlider" parent="UILayer/SoundMixerUI/Margin/VBox/OvenRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 1.0
-step = 0.05
-value = 0.55
-
-[node name="SfxRow" type="HBoxContainer" parent="UILayer/SoundMixerUI/Margin/VBox"]
-layout_mode = 2
-
-[node name="Lbl" type="Label" parent="UILayer/SoundMixerUI/Margin/VBox/SfxRow"]
-custom_minimum_size = Vector2(46, 0)
-layout_mode = 2
-text = "Tazas"
-
-[node name="SfxSlider" type="HSlider" parent="UILayer/SoundMixerUI/Margin/VBox/SfxRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-max_value = 1.0
-step = 0.05
-value = 0.85
 
 [node name="CounterStation" type="Control" parent="UILayer"]
 unique_name_in_owner = true
@@ -346,42 +303,39 @@ anchor_bottom = 1.0
 offset_top = -126.0
 grow_horizontal = 2
 grow_vertical = 0
-script = ExtResource("3_counter")
+mouse_filter = 2
+script = ExtResource("counter")
 
-[node name="TrayPreview" type="HBoxContainer" parent="UILayer/CounterStation"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -64.0
-offset_top = -10.0
-offset_right = 64.0
-offset_bottom = 42.0
-grow_horizontal = 2
-alignment = 1
-
-[node name="PlateSprite" type="TextureRect" parent="UILayer/CounterStation/TrayPreview"]
+[node name="PlateSprite" type="TextureRect" parent="UILayer/CounterStation"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
+layout_mode = 0
+offset_left = 266.0
+offset_top = 10.0
+offset_right = 314.0
+offset_bottom = 58.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CupSprite" type="TextureRect" parent="UILayer/CounterStation/TrayPreview"]
+[node name="CupSprite" type="TextureRect" parent="UILayer/CounterStation"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
+layout_mode = 0
+offset_left = 326.0
+offset_top = 10.0
+offset_right = 374.0
+offset_bottom = 58.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ServeSteamParticles" type="GPUParticles2D" parent="UILayer/CounterStation/TrayPreview"]
+[node name="ServeSteamParticles" type="GPUParticles2D" parent="UILayer/CounterStation"]
 unique_name_in_owner = true
-position = Vector2(64, 14)
+position = Vector2(350, 18)
 emitting = false
-amount = 20
-process_material = SubResource("ParticleProcessMaterial_steam")
+amount = 14
 lifetime = 1.2
 one_shot = true
+process_material = SubResource("steam")
 
 [node name="StationBar" type="PanelContainer" parent="UILayer/CounterStation"]
 layout_mode = 1
@@ -390,30 +344,32 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 10.0
-offset_top = -76.0
+offset_top = -50.0
 offset_right = -10.0
-offset_bottom = -8.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="Margin" type="MarginContainer" parent="UILayer/CounterStation/StationBar"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 1
 
 [node name="HBox" type="HBoxContainer" parent="UILayer/CounterStation/StationBar/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
 [node name="BreadsBox" type="VBoxContainer" parent="UILayer/CounterStation/StationBar/Margin/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 1
 
 [node name="BreadLabel" type="Label" parent="UILayer/CounterStation/StationBar/Margin/HBox/BreadsBox"]
 layout_mode = 2
-text = "1. Horno (Elige Pan)"
+text = "1. Elige el pan"
 
 [node name="BreadButtons" type="HBoxContainer" parent="UILayer/CounterStation/StationBar/Margin/HBox/BreadsBox"]
 layout_mode = 2
@@ -442,10 +398,12 @@ text = "Taiyaki"
 [node name="DrinksBox" type="VBoxContainer" parent="UILayer/CounterStation/StationBar/Margin/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 1
 
 [node name="DrinkLabel" type="Label" parent="UILayer/CounterStation/StationBar/Margin/HBox/DrinksBox"]
 layout_mode = 2
-text = "2. Barra (Bebida Caliente)"
+text = "2. Elige la bebida"
 
 [node name="DrinkButtons" type="HBoxContainer" parent="UILayer/CounterStation/StationBar/Margin/HBox/DrinksBox"]
 layout_mode = 2
@@ -464,6 +422,7 @@ text = "Café Espiritual"
 [node name="ServeBox" type="VBoxContainer" parent="UILayer/CounterStation/StationBar/Margin/HBox"]
 layout_mode = 2
 alignment = 1
+theme_override_constants/separation = 2
 
 [node name="ServeButton" type="Button" parent="UILayer/CounterStation/StationBar/Margin/HBox/ServeBox"]
 unique_name_in_owner = true
@@ -475,8 +434,30 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Limpiar"
 
-[node name="RecipeBook" parent="UILayer" instance=ExtResource("5_book")]
+[node name="NightShop" parent="UILayer" instance=ExtResource("shop")]
 unique_name_in_owner = true
 
-[node name="NightShop" parent="UILayer" instance=ExtResource("6_shop")]
+[node name="TopButtons" type="HBoxContainer" parent="UILayer"]
+offset_left = 390.0
+offset_top = 5.0
+offset_right = 632.0
+offset_bottom = 28.0
+mouse_filter = 2
+alignment = 2
+
+[node name="OpenBookButton" type="Button" parent="UILayer/TopButtons"]
 unique_name_in_owner = true
+layout_mode = 2
+text = "Libreta de Recetas"
+
+[node name="OptionsButton" type="Button" parent="UILayer/TopButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opciones"
+
+[node name="RecipeBook" parent="UILayer" instance=ExtResource("book")]
+unique_name_in_owner = true
+
+[node name="OptionsMenu" parent="UILayer" instance=ExtResource("options")]
+unique_name_in_owner = true
+

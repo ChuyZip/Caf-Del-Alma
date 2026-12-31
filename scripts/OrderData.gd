@@ -20,7 +20,9 @@ enum DrinkType {
 @export var night_number: int = 1
 @export var bread: BreadType = BreadType.PAN_DE_MUERTO
 @export var drink: DrinkType = DrinkType.CHOCOLATE_CALIENTE
-@export var petal_reward: int = 15
+## Si es true, cualquier pan y bebida cuentan como pedido ideal.
+@export var accepts_any: bool = false
+@export var coin_reward: int = 15
 
 @export_multiline var recipe_hint: String = ""
 @export_multiline var greeting_clue: String = ""

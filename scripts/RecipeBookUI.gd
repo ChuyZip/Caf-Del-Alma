@@ -31,5 +31,8 @@ func _populate_recipes() -> void:
 		+ "[i]Pista:[/i] Espíritus antiguos que buscan claridad en sus memorias.\n\n"
 		+ "[b][color=#ffb347]6. Nube Tibia[/color][/b]\n"
 		+ "Mochi Suave + Chocolate Caliente\n"
-		+ "[i]Pista:[/i] Visitantes tímidos o pequeños espíritus empapados."
+		+ "[i]Pista:[/i] Visitantes tímidos o pequeños espíritus empapados.\n\n"
+		+ "[b][color=#ffb347]7. La Elección del Anfitrión[/color][/b]\n"
+		+ "Cualquier pan + cualquier bebida\n"
+		+ "[i]Pista:[/i] Para quien llega con el alba: sirve lo que tú elegirías."
 	)

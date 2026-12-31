@@ -8,16 +8,16 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Café del Alma"
 config/description="Panadería de medianoche y cafetería espiritual entre el mundo de los vivos y los espíritus."
 run/main_scene="res://scenes/MainCafe.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
-
-[audio]
-
-buses/default_bus_layout="res://default_bus_layout.tres"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
@@ -30,7 +30,6 @@ window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [gui]
 
@@ -41,4 +40,3 @@ theme/custom="res://ui_theme.tres"
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-renderer/rendering_method.web="gl_compatibility"

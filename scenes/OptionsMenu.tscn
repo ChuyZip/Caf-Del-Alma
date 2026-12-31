@@ -1,0 +1,183 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/OptionsMenu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/SoundMixerUI.gd" id="2"]
+
+[node name="OptionsMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.07, 0.75)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+text = "Pausa — Opciones"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Mixer" type="VBoxContainer" parent="Panel/Margin/VBox/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+script = ExtResource("2")
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/VBox/Columns/Mixer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/Columns/Mixer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mezclador Ambiental"
+
+[node name="TrackSwitchButton" type="Button" parent="Panel/Margin/VBox/Columns/Mixer/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pista 1"
+
+[node name="LofiRow" type="HBoxContainer" parent="Panel/Margin/VBox/Columns/Mixer"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="Panel/Margin/VBox/Columns/Mixer/LofiRow"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Lo-Fi"
+
+[node name="LofiSlider" type="HSlider" parent="Panel/Margin/VBox/Columns/Mixer/LofiRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="RainRow" type="HBoxContainer" parent="Panel/Margin/VBox/Columns/Mixer"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="Panel/Margin/VBox/Columns/Mixer/RainRow"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Lluvia"
+
+[node name="RainSlider" type="HSlider" parent="Panel/Margin/VBox/Columns/Mixer/RainRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.65
+
+[node name="OvenRow" type="HBoxContainer" parent="Panel/Margin/VBox/Columns/Mixer"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="Panel/Margin/VBox/Columns/Mixer/OvenRow"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Horno"
+
+[node name="OvenSlider" type="HSlider" parent="Panel/Margin/VBox/Columns/Mixer/OvenRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.55
+
+[node name="SfxRow" type="HBoxContainer" parent="Panel/Margin/VBox/Columns/Mixer"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="Panel/Margin/VBox/Columns/Mixer/SfxRow"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Tazas"
+
+[node name="SfxSlider" type="HSlider" parent="Panel/Margin/VBox/Columns/Mixer/SfxRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="Game" type="VBoxContainer" parent="Panel/Margin/VBox/Columns"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ResumeButton" type="Button" parent="Panel/Margin/VBox/Columns/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar"
+
+[node name="SaveButton" type="Button" parent="Panel/Margin/VBox/Columns/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Guardar Partida"
+
+[node name="LoadButton" type="Button" parent="Panel/Margin/VBox/Columns/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cargar Partida"
+
+[node name="NewGameButton" type="Button" parent="Panel/Margin/VBox/Columns/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nueva Partida"
+
+[node name="QuitButton" type="Button" parent="Panel/Margin/VBox/Columns/Game"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Salir del Juego"
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+

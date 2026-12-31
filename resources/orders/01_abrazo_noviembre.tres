@@ -11,8 +11,8 @@ visitor_id = "marigold_spirit"
 night_number = 1
 bread = 0
 drink = 0
-petal_reward = 15
-recipe_hint = "Pan de Muerto + Chocolate Caliente — Para la nostalgia familiar, recuerdos queridos y frío profundo."
-greeting_clue = "El viento trae aroma a tierra mojada y flores de cempasúchil... Extraño tanto la mesa de mi hogar y el calor de una merienda de noviembre."
-perfect_reaction = "Ese aroma a azahar y cacao espeso me devuelve directo a casa. Gracias por guardar este recuerdo tibio."
-okay_reaction = "Qué detalle tan amable bajo esta lluvia. No es exactamente el sabor de mi hogar, pero reconforta el alma."
+coin_reward = 15
+recipe_hint = "Pan de Muerto + Chocolate Caliente"
+greeting_clue = "Esta lluvia huele a tierra mojada... y cada gota me devuelve a un [color=#f4a261]noviembre que creí haber dejado atrás[/color]. Extraño la mesa puesta, las velas encendidas y el calor de quienes aún pronuncian mi nombre. ¿Tendrás algo que sepa a hogar?"
+perfect_reaction = "El aroma del azahar y el cacao... por un instante volví a escuchar sus risas alrededor de la mesa. Gracias por recordarme que nadie se va del todo mientras alguien lo recuerde."
+okay_reaction = "No era exactamente el sabor de mi viejo hogar, anfitrión... pero el calor en mis manos igual logra alejar la nostalgia por esta noche."

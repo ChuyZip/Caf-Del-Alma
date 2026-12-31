@@ -11,8 +11,8 @@ visitor_id = "kitsune_courier"
 night_number = 2
 bread = 3
 drink = 1
-petal_reward = 18
-recipe_hint = "Taiyaki Crujiente + Café Espiritual — Para viajeros que aún tienen un largo trayecto antes del alba."
-greeting_clue = "Ya recordé hacia dónde va esta carta, pero aún me queda cruzar todo el bosque antes del amanecer. Necesito algo crujiente y una chispa luminosa para seguir."
-perfect_reaction = "¡Crujiente por fuera y lleno de energía brillante! Con esta chispa llegaré antes de que salga el sol. ¡Gracias, panadero!"
-okay_reaction = "Mmm, muy rico para el camino, aunque me habría venido bien algo con un poco más de chispa espiritual."
+coin_reward = 18
+recipe_hint = "Taiyaki Crujiente + Café Espiritual"
+greeting_clue = "Aún me queda medio cielo por cruzar antes de que despunte el alba y siento los párpados pesados. Dame algo con [color=#f4a261]energía y carácter para seguir adelante[/color] sin perder el paso en la niebla."
+perfect_reaction = "¡Ese crujido y el brillo de la miel de luciérnaga despiertan hasta a una estatua de piedra! Con esto llego al otro lado del bosque antes del amanecer."
+okay_reaction = "Es reconfortante, aunque tendré que apurar el paso para que el sueño no me alcance en el sendero."

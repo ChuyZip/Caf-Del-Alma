@@ -11,8 +11,8 @@ visitor_id = "soot_lamplighter"
 night_number = 2
 bread = 2
 drink = 0
-petal_reward = 18
-recipe_hint = "Mochi Suave + Chocolate Caliente — Para visitantes tímidos o pequeños espíritus empapados."
-greeting_clue = "*Bip...* Mi farol de latón se apagó con la lluvia y tiemblo un poco... ¿Tendrás algo blando, tibiecito y dulce que no me dé miedo probar?"
-perfect_reaction = "¡Qué suavidad tan calentita! Hasta la llama de mi farol volvió a encenderse por dentro. ¡Muchas gracias!"
-okay_reaction = "*Bip...* Está muy rico y calentito, aunque me daba un poquito de pena morder algo tan grande."
+coin_reward = 18
+recipe_hint = "Mochi Suave + Chocolate Caliente"
+greeting_clue = "P-perdón por manchar el tapete... el viento apagó mi farol en el puente y me quedé a oscuras. Estoy empapado y [color=#f4a261]tiemblo un poco[/color]... ¿tendrás algo muy suave y tibio para un espíritu pequeño?"
+perfect_reaction = "¡Q-qué blandito y calentito...! Mira, hasta la brasa de mi linterna volvió a encenderse solita. ¡Muchas gracias, señor panadero!"
+okay_reaction = "G-gracias por no asustarte de mi hollín... ya no tengo tanto frío como cuando entré."

@@ -6,13 +6,13 @@
 script = ExtResource("1_order")
 order_id = "dulce_refugio"
 menu_name = "Dulce Refugio"
-visitor_name = "Mensajero Kitsune Empapado"
-visitor_id = "kitsune_courier"
+visitor_name = "Samurái Errante de Papel"
+visitor_id = "origami_ronin"
 night_number = 1
 bread = 1
 drink = 0
-petal_reward = 15
-recipe_hint = "Concha (Pan de Dulce) + Chocolate Caliente — Para el cansancio acumulado tras una jornada pesada."
-greeting_clue = "¡Vaya tormenta! Llevo horas cruzando senderos lodados con esta carta sellada. Tengo los huesos helados y el cansancio me pesa en cada cola."
-perfect_reaction = "¡Una concha recién horneada y chocolate con canela! Siento que recobro fuerzas para entregar este mensaje antes del alba."
-okay_reaction = "Cualquier refugio tibio se agradece en una noche así, aunque soñaba con algo más dulce y espeso para el frío."
+coin_reward = 15
+recipe_hint = "Concha + Chocolate Caliente"
+greeting_clue = "Mis pliegues crujen tras caminar demasiadas lunas bajo la tormenta. No busco hazañas ni respuestas esta medianoche... solo el [color=#f4a261]descanso sencillo que alivia el cansancio[/color] de una jornada interminable."
+perfect_reaction = "Una corteza dulce y el abrazo del cacao espeso... Hacía décadas que no bajaba la guardia así. Esta noche dormiré sin el peso de mi armadura."
+okay_reaction = "Un guerrero acepta con gratitud cualquier techo y alimento en medio de la lluvia. Tu hospitalidad honra este umbral."

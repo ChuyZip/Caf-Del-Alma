@@ -4,7 +4,7 @@ extends Control
 signal continue_to_next_night
 
 @onready var summary_label: Label = %NightSummaryLabel
-@onready var petals_label: Label = %ShopPetalsLabel
+@onready var copper_label: Label = %ShopCopperLabel
 @onready var cat_btn: Button = %BuyCatButton
 @onready var lantern_btn: Button = %BuyLanternButton
 @onready var bonsai_btn: Button = %BuyBonsaiButton
@@ -16,7 +16,7 @@ func _ready() -> void:
 	lantern_btn.pressed.connect(func() -> void: _try_buy("marigold_lantern"))
 	bonsai_btn.pressed.connect(func() -> void: _try_buy("sakura_bonsai"))
 	next_night_btn.pressed.connect(_on_continue_pressed)
-	GameManager.petals_changed.connect(func(_p: int) -> void: refresh_ui())
+	GameManager.copper_changed.connect(func(_p: int) -> void: refresh_ui())
 
 func open_shop(is_final_night: bool = false) -> void:
 	visible = true
@@ -29,10 +29,10 @@ func open_shop(is_final_night: bool = false) -> void:
 	refresh_ui()
 
 func refresh_ui() -> void:
-	petals_label.text = "Pétalos disponibles: %d" % GameManager.petals
+	copper_label.text = "Monedas de Cobre: %d" % GameManager.copper
 	_update_item_button(cat_btn, "cat_calico", "Gato Calicó Dormido")
 	_update_item_button(lantern_btn, "marigold_lantern", "Farol de Cempasúchil")
-	_update_item_button(bonsai_btn, "sakura_bonsai", "Bonsái de Cerezo + Pista Radio")
+	_update_item_button(bonsai_btn, "sakura_bonsai", "Bonsái de Cerezo + Pista Lo-Fi")
 
 func _update_item_button(btn: Button, decor_id: String, label_text: String) -> void:
 	if GameManager.is_decor_unlocked(decor_id):
@@ -40,8 +40,8 @@ func _update_item_button(btn: Button, decor_id: String, label_text: String) -> v
 		btn.disabled = true
 	else:
 		var cost: int = GameManager.get_decor_cost(decor_id)
-		btn.text = "%s (%d Pétalos)" % [label_text, cost]
-		btn.disabled = GameManager.petals < cost
+		btn.text = "%s (%d de cobre)" % [label_text, cost]
+		btn.disabled = GameManager.copper < cost
 
 func _try_buy(decor_id: String) -> void:
 	if GameManager.buy_decor(decor_id):

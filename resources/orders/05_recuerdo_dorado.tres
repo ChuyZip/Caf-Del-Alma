@@ -6,13 +6,13 @@
 script = ExtResource("1_order")
 order_id = "recuerdo_dorado"
 menu_name = "Recuerdo Dorado"
-visitor_name = "El Guardián del Alba"
-visitor_id = "dawn_guardian"
-night_number = 5
+visitor_name = "Viajera del Valle de Cempasúchil"
+visitor_id = "marigold_spirit"
+night_number = 2
 bread = 0
 drink = 1
-petal_reward = 25
-recipe_hint = "Pan de Muerto + Café Espiritual — Para espíritus antiguos que buscan claridad en sus memorias."
-greeting_clue = "El horizonte pronto aclarará. Antes de despedir la medianoche, deseo probar la tradición del umbral y una taza dorada que ilumine las memorias antiguas."
-perfect_reaction = "Pan de azahar y luz líquida... Has cuidado bien de cada viajero esta semana. El alba puede llegar en paz."
-okay_reaction = "Tu corazón puesto en el horno es sincero, anfitrión. El café del umbral sigue brillando gracias a ti."
+coin_reward = 18
+recipe_hint = "Pan de Muerto + Café Espiritual"
+greeting_clue = "Cuando uno lleva siglos caminando entre dos mundos, los rostros del pasado empiezan a volverse humo. Busco algo que devuelva [color=#f4a261]claridad a mis memorias antiguas[/color] antes de que se desvanezcan."
+perfect_reaction = "Qué mezcla tan luminosa... Cada recuerdo volvió nítido, como una lámpara encendida en la oscuridad. Ahora sé exactamente hacia dónde debo caminar."
+okay_reaction = "La niebla de mi memoria sigue ahí, pero al menos esta taza logra tibiar el espíritu."

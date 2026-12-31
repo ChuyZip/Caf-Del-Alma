@@ -1,5 +1,5 @@
 class_name SoundMixerUI
-extends PanelContainer
+extends VBoxContainer
 
 const AudioLib = preload("res://scripts/AudioLibrary.gd")
 
@@ -8,10 +8,10 @@ const AudioLib = preload("res://scripts/AudioLibrary.gd")
 @onready var oven_slider: HSlider = %OvenSlider
 @onready var sfx_slider: HSlider = %SfxSlider
 @onready var track_button: Button = %TrackSwitchButton
-@onready var lofi_player: AudioStreamPlayer = %LofiPlayer
 
 @export var lofi_tracks: Array[AudioStream] = []
 var current_track_idx: int = 0
+var lofi_player: AudioStreamPlayer
 
 func _ready() -> void:
 	_bind_slider(lofi_slider, "LoFi")
@@ -20,10 +20,15 @@ func _ready() -> void:
 	_bind_slider(sfx_slider, "SFX")
 	track_button.pressed.connect(_cycle_track)
 	GameManager.extra_track_unlocked.connect(_update_track_label)
-	GameManager.game_reset.connect(_on_game_reset)
+	GameManager.state_replaced.connect(_on_state_replaced)
 	if lofi_tracks.is_empty():
 		# La última pista de la lista es la que desbloquea el bonsái.
 		lofi_tracks = [AudioLib.get_stream("lofi_01", true), AudioLib.get_stream("lofi_02", true)]
+	_update_track_label()
+
+## La escena principal entrega el reproductor de música.
+func setup(player: AudioStreamPlayer) -> void:
+	lofi_player = player
 	_play_track(0)
 
 func _bind_slider(slider: HSlider, bus_name: String) -> void:
@@ -47,7 +52,7 @@ func _cycle_track() -> void:
 
 func _play_track(index: int) -> void:
 	current_track_idx = index
-	if index < lofi_tracks.size() and lofi_tracks[index] != null:
+	if lofi_player != null and index < lofi_tracks.size() and lofi_tracks[index] != null:
 		lofi_player.stream = lofi_tracks[index]
 		lofi_player.play()
 	_update_track_label()
@@ -57,8 +62,11 @@ func _get_available_track_count() -> int:
 		return maxi(1, lofi_tracks.size())
 	return maxi(1, lofi_tracks.size() - 1)
 
-func _on_game_reset() -> void:
-	_play_track(0)
+func _on_state_replaced() -> void:
+	if current_track_idx >= _get_available_track_count():
+		_play_track(0)
+	else:
+		_update_track_label()
 
 func _update_track_label() -> void:
 	track_button.text = "Pista %d" % (current_track_idx + 1)
