@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/OrderData.gd" id="1_order"]
+
+[resource]
+script = ExtResource("1_order")
+order_id = "serenidad_nocturna"
+menu_name = "Serenidad Nocturna"
+visitor_name = "Samurái Errante de Papel"
+visitor_id = "origami_ronin"
+night_number = 1
+bread = 2
+drink = 1
+petal_reward = 15
+recipe_hint = "Mochi Suave + Café Espiritual — Para una mente acelerada que busca silencio y calma bajo la lluvia."
+greeting_clue = "Mis pliegues crujen tras décadas sin descanso. Solo busco algo suave como una nube y una infusión serena para aquietar la mente mientras escucho llover."
+perfect_reaction = "Ah... el silencio de la lluvia y este café espiritual calman hasta el último doblez de mi armadura. Paz verdadera."
+okay_reaction = "Un gesto noble, anfitrión. Aunque buscaba algo más ligero para mi mente inquieta, agradezco tu hospitalidad."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/OrderData.gd" id="1_order"]
+
+[resource]
+script = ExtResource("1_order")
+order_id = "dulce_refugio"
+menu_name = "Dulce Refugio"
+visitor_name = "Mensajero Kitsune Empapado"
+visitor_id = "kitsune_courier"
+night_number = 1
+bread = 1
+drink = 0
+petal_reward = 15
+recipe_hint = "Concha (Pan de Dulce) + Chocolate Caliente — Para el cansancio acumulado tras una jornada pesada."
+greeting_clue = "¡Vaya tormenta! Llevo horas cruzando senderos lodados con esta carta sellada. Tengo los huesos helados y el cansancio me pesa en cada cola."
+perfect_reaction = "¡Una concha recién horneada y chocolate con canela! Siento que recobro fuerzas para entregar este mensaje antes del alba."
+okay_reaction = "Cualquier refugio tibio se agradece en una noche así, aunque soñaba con algo más dulce y espeso para el frío."

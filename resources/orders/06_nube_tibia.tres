@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/OrderData.gd" id="1_order"]
+
+[resource]
+script = ExtResource("1_order")
+order_id = "nube_tibia"
+menu_name = "Nube Tibia"
+visitor_name = "Farolero de Hollín"
+visitor_id = "soot_lamplighter"
+night_number = 2
+bread = 2
+drink = 0
+petal_reward = 18
+recipe_hint = "Mochi Suave + Chocolate Caliente — Para visitantes tímidos o pequeños espíritus empapados."
+greeting_clue = "*Bip...* Mi farol de latón se apagó con la lluvia y tiemblo un poco... ¿Tendrás algo blando, tibiecito y dulce que no me dé miedo probar?"
+perfect_reaction = "¡Qué suavidad tan calentita! Hasta la llama de mi farol volvió a encenderse por dentro. ¡Muchas gracias!"
+okay_reaction = "*Bip...* Está muy rico y calentito, aunque me daba un poquito de pena morder algo tan grande."

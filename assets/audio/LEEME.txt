@@ -1,0 +1,10 @@
+Opcional. Si un archivo falta, el juego genera ese sonido por código.
+Usa .wav (recomendado para Web en Godot 4.3); también se aceptan .ogg y .mp3.
+
+lofi_01    música lo-fi principal (bucle)
+lofi_02    pista que desbloquea el bonsái (bucle)
+rain_loop  lluvia (bucle)
+oven_loop  horno (bucle)
+bell       campana al llegar un visitante
+cup        elegir pan o bebida
+serve      servir la bandeja

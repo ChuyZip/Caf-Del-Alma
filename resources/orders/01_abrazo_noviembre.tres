@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OrderData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/OrderData.gd" id="1_order"]
+
+[resource]
+script = ExtResource("1_order")
+order_id = "abrazo_noviembre"
+menu_name = "Abrazo de Noviembre"
+visitor_name = "Viajera del Valle de Cempasúchil"
+visitor_id = "marigold_spirit"
+night_number = 1
+bread = 0
+drink = 0
+petal_reward = 15
+recipe_hint = "Pan de Muerto + Chocolate Caliente — Para la nostalgia familiar, recuerdos queridos y frío profundo."
+greeting_clue = "El viento trae aroma a tierra mojada y flores de cempasúchil... Extraño tanto la mesa de mi hogar y el calor de una merienda de noviembre."
+perfect_reaction = "Ese aroma a azahar y cacao espeso me devuelve directo a casa. Gracias por guardar este recuerdo tibio."
+okay_reaction = "Qué detalle tan amable bajo esta lluvia. No es exactamente el sabor de mi hogar, pero reconforta el alma."
